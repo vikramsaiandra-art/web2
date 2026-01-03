@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOXXY Professional Landing</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #000000, #000000); /* subtle radial gradient */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial Black', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* VOXXY Letters */
+  .voxxy {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 50px;
+    position: relative;
+  }
+
+  .letter {
+    font-size: 100px;
+    font-weight: bold;
+    color: #ff0000;
+    text-shadow: 0 0 20px #000000, 0 0 40px #000000, 0 0 60px #000000;
+    animation: pop 0.6s forwards;
+    opacity: 0;
+    transform: scale(0) translateY(-20px);
+    transition: transform 0.3s ease;
+  }
+
+  .letter.x {
+    color: #15ff00;
+    text-shadow: 0 0 20px #000000, 0 0 40px #000000, 0 0 60px #000000;
+  }
+
+  @keyframes pop {
+    0% { opacity: 0; transform: scale(0) translateY(-20px); }
+    60% { opacity: 1; transform: scale(1.2) translateY(0); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .letter:nth-child(1) { animation-delay: 0s; }
+  .letter:nth-child(2) { animation-delay: 0.2s; }
+  .letter:nth-child(3) { animation-delay: 0.4s; }
+  .letter:nth-child(4) { animation-delay: 0.6s; }
+  .letter:nth-child(5) { animation-delay: 0.8s; }
+
+  /* Start Button */
+  .start-button {
+    padding: 15px 60px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #ff003c;
+    background: rgba(255,0,60,0.1);
+    border: 2px solid #ff003c;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 10px #000000, 0 0 20px #000000;
+  }
+
+  .start-button:hover {
+    color: #ff8c00;
+    border-color: #ff8c00;
+    transform: scale(1.1);
+    box-shadow: 0 0 30px #000000, 0 0 50px #000000;
+  }
+
+  /* Options Horizontal */
+  .options, .websites, .socialmedia {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: row; /* horizontal layout */
+    gap: 20px;
+  }
+
+  .option-button, .nested-button {
+    padding: 12px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    background: rgba(255,255,255,0.05);
+    border: 2px solid #ff003c;
+    border-radius: 10px;
+    cursor: pointer;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.3s ease;
+    text-align: center;
+    box-shadow: 0 0 10px #000000, 0 0 20px #000000;
+  }
+
+  .option-button:hover, .nested-button:hover {
+    color: #ff8c00;
+    border-color: #ff8c00;
+    background: rgba(255,140,0,0.15);
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #000000, 0 0 40px #000000;
+  }
+
+  @keyframes popOption {
+    0% { opacity: 0; transform: scale(0.8) translateY(-10px); }
+    60% { opacity: 1; transform: scale(1.1) translateY(0); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="voxxy">
+  <div class="letter">V</div>
+  <div class="letter">O</div>
+  <div class="letter x">X</div>
+  <div class="letter x">X</div>
+  <div class="letter">Y</div>
+</div>
+
+<button class="start-button" onclick="showOptions()">START</button>
+
+<div class="options" id="options">
+  <button class="option-button" onclick="openLink('https://github.com/voxx7codehub-oss')">GitHub</button>
+   <button class="option-button" onclick="openLink('https://github.com/vikramsaiandra-art')">GitHub2</button>
+  <button class="option-button" onclick="openLink('https://www.linkedin.com/in/andra-vikramsai-380528337?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app')">LinkedIn</button>
+  <button class="option-button" id="websitesBtn">Websites</button>
+  <button class="option-button" id="socialBtn">Social Media</button>
+</div>
+
+<div class="websites" id="websites" style="display:none;">
+  <button class="nested-button" onclick="openLink('https://vikramsaiandra-art.github.io/basic-website-/')">my profile</button>
+  <button class="nested-button" onclick="openLink('https://vikramsaiandra-art.github.io/ticket-counter-/')">tickethub</button>
+  <button class="nested-button" onclick="openLink('https://vikramsaiandra-art.github.io/skecthbook/')">newsbook</button>
+
+</div>
+
+<div class="socialmedia" id="socialmedia" style="display:none;">
+  <button class="nested-button" onclick="openLink('https://www.instagram.com/_voxxyverze_/')">Instagram</button>
+  <button class="nested-button" onclick="openLink('https://l.instagram.com/?u=https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUCN_H-8O-T7E3-Iro4TF7ngw%3Ffbclid%3DPAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnaN0Zl2iGIT6a-OhzVl4IUVJY9wGinin6AnGL2Om0tqx0uPSnIQ5_hjRG9QM_aem_PL-IjF9AkzP-Nn0GETMQkA&e=AT3nNIsd9AuQuRUwGvvfF-0xCtM5Nr4OuWAnhNVD7Wk7kpkFDyDseLg3IRcc0k80EytnK6S0AcbuayTanDxM04KvyIEp9xH-nQ81NpKuVDGnolkHq4AvHFlHnQ')">youtube</button>
+</div>
+
+<script>
+function showOptions() {
+  const buttons = document.querySelectorAll('.option-button');
+  buttons.forEach((btn, index) => {
+    btn.style.display = 'block';
+    btn.style.animation = `popOption 0.5s forwards`;
+    btn.style.animationDelay = `${index * 0.2}s`;
+  });
+}
+
+// Nested Websites
+const websitesBtn = document.getElementById('websitesBtn');
+websitesBtn.addEventListener('click', () => {
+  const websitesDiv = document.getElementById('websites');
+  const socialDiv = document.getElementById('socialmedia');
+
+  // Hide other section
+  socialDiv.style.display = 'none';
+
+  // Show current section
+  websitesDiv.style.display = 'flex';
+  const buttons = document.querySelectorAll('#websites .nested-button');
+  buttons.forEach((btn, index) => {
+    btn.style.animation = `popOption 0.5s forwards`;
+    btn.style.animationDelay = `${index * 0.2}s`;
+  });
+});
+
+// Nested Social Media
+const socialBtn = document.getElementById('socialBtn');
+socialBtn.addEventListener('click', () => {
+  const socialDiv = document.getElementById('socialmedia');
+  const websitesDiv = document.getElementById('websites');
+
+  // Hide other section
+  websitesDiv.style.display = 'none';
+
+  // Show current section
+  socialDiv.style.display = 'flex';
+  const buttons = document.querySelectorAll('#socialmedia .nested-button');
+  buttons.forEach((btn, index) => {
+    btn.style.animation = `popOption 0.5s forwards`;
+    btn.style.animationDelay = `${index * 0.2}s`;
+  });
+});
+
+function openLink(url) {
+  window.open(url, "_blank");
+}
+</script>
+
+
+</body>
+</html>
